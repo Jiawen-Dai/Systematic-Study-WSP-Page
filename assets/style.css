@@ -58,12 +58,8 @@ sup { line-height: 0; font-size: .71em; }
 .resources a:first-child { background: #244f79; color: white; border-color: #244f79; }
 .resources a:hover { color: #154e7c; background: #edf4fb; border-color: #a0bed6; }
 .resources a:first-child:hover { color: white; background: #173e63; border-color: #173e63; }
-@media (max-width: 54rem) {
-  .resources { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 34rem; }
-  .resources a { padding: .65rem .35rem; font-size: .86rem; }
-}
-@media (max-width: 35rem) {
-  .resources { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 22rem; gap: .48rem; }
+@media (max-width: 37rem) {
+  .resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 23rem; gap: .48rem; }
   .resources a { min-height: 2.75rem; padding: .5rem .22rem; font-size: .83rem; gap: .36rem; }
 }
 @media (max-width: 22rem) {
