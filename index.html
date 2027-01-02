@@ -9,6 +9,15 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="A Systematic Study into Weight-Space Programming">
   <meta property="og:description" content="How far can LLMs go in reading and writing neural network weights?">
+  <meta property="og:url" content="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/">
+  <meta name="citation_title" content="A Systematic Study into Weight-Space Programming">
+  <meta name="citation_author" content="Dai, Jiawen">
+  <meta name="citation_author" content="Song, Yue">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_arxiv_id" content="2612.48142">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.48142">
+  <link rel="canonical" href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/">
+  <link rel="alternate" type="application/x-bibtex" href="citation.bib" title="BibTeX">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/pca.css">
@@ -24,12 +33,24 @@
         </p>
         <p class="affiliation">College of AI, Tsinghua University, Beijing, China</p>
         <p class="correspondence"><sup>†</sup> Corresponding author</p>
-        <div class="resources">
-          <a href="https://github.com/Jiawen-Dai/Weight-Space-Study" target="_blank" rel="noopener" aria-label="Code on GitHub">
+        <nav class="resources" aria-label="Paper and resources">
+          <a href="https://arxiv.org/pdf/2612.48142" target="_blank" rel="noopener" aria-label="Paper (PDF)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H5.5a1 1 0 0 0-1 1v17a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V8L14 2.5ZM14 3v5h5M8.5 12h7m-7 4h5"/></svg>
+            Paper
+          </a>
+          <a href="https://arxiv.org/abs/2612.48142" target="_blank" rel="noopener" aria-label="arXiv abstract and versions">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14A2 2 0 0 1 21 6.5v13H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM7 5v14m4-10h6m-6 4h4"/></svg>
+            arXiv
+          </a>
+          <a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP" target="_blank" rel="noopener" aria-label="Code on GitHub">
             <svg viewBox="0 0 16 16" aria-hidden="true" width="18" height="18" fill="currentColor">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.014 8.014 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
             </svg>
             Code
+          </a>
+          <a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/releases/tag/v1.0.0" target="_blank" rel="noopener" aria-label="Download sandboxes, datasets and checkpoints">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v4a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>
+            Downloads
           </a>
           <a href="#pca" aria-label="Interactive PCA, Figure 8">
             <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18" fill="currentColor">
@@ -38,7 +59,11 @@
             </svg>
             Interactive PCA
           </a>
-        </div>
+          <a href="#citation" aria-label="BibTeX citation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h7v7c0 4-2 6.5-6 7v-2.5C6.4 16 7.2 14.6 7.2 12H3zm11 0h7v7c0 4-2 6.5-6 7v-2.5c2.4-.5 3.2-1.9 3.2-4.5H14z"/></svg>
+            BibTeX
+          </a>
+        </nav>
       </header>
 
       <figure class="overview" id="figure-1">
@@ -94,7 +119,11 @@
 
       <section class="chapter" id="experiments">
         <h2>3. Experiments</h2>
-        <h3 id="reading">3.1. Recovering Labels from Weights</h3>
+        <p class="release-note">Each experiment includes the task prompts, available Astra session records and results. The <a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP#quick-start" target="_blank" rel="noopener">quick start</a> shows how to verify label recovery and reproduce Table 8 without a GPU. For larger sandboxes, datasets and BP checkpoints, use the <a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP#restore-files" target="_blank" rel="noopener">download script</a>.</p>
+        <div class="experiment-heading">
+          <h3 id="reading">3.1. Recovering Labels from Weights</h3>
+          <span class="experiment-links"><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/tree/main/01_CIFAR-10_Label_Recovery" target="_blank" rel="noopener" aria-label="label recovery code and experiment files">Code</a><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/blob/main/01_CIFAR-10_Label_Recovery/Shared_Evaluation/Scoring_and_Verification/permission-results.json" target="_blank" rel="noopener" aria-label="label recovery results (JSON)">Results</a></span>
+        </div>
         <p>We first asked whether an LLM could read the weights of a trained neural network. To investigate this question, we designed a label recovery task in which the LLM had to match the randomly permuted outputs of a CIFAR-10 classifier to their corresponding class labels (<a href="#figure-2">Figure 2</a>).</p>
         <figure class="label-recovery" id="figure-2">
           <button type="button" data-title="Figure 2. CNN label recovery task" aria-label="Enlarge Figure 2. CNN label recovery task" aria-haspopup="dialog">
@@ -120,7 +149,10 @@
         </div>
         <p><strong>Weight-only computation enabled label recovery.</strong> By unaided inspection, Astra correctly identified four of the ten CNN classes and two of the ten ViT classes (<a href="#table-2">Table 2</a>). Grouping the labels <em>post hoc</em> into animals and vehicles revealed a coarser distinction: Astra placed eight CNN outputs and all ten ViT outputs in the correct group. Even so, it misidentified all four individual vehicle classes in the ViT and described its two exact matches, <em>cat</em> and <em>dog</em>. However, when equipped with Python-assisted weight-only computation, Astra recovered all ten labels in both networks.</p>
         <p class="finding"><strong>Finding 1.</strong> <strong class="claim">An LLM can recover class semantics from a network’s weights without a forward pass, but this ability relies heavily on Python-assisted weight-only computation.</strong> Direct inspection revealed coarse-grained semantic structure, while weight-only computations across layers enabled Astra to recover all ten class labels in both architectures.</p>
-        <h3 id="cnn">3.2. Writing a CNN for CIFAR-10</h3>
+        <div class="experiment-heading">
+          <h3 id="cnn">3.2. Writing a CNN for CIFAR-10</h3>
+          <span class="experiment-links"><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/tree/main/02_Writing_a_CNN_for_CIFAR-10" target="_blank" rel="noopener" aria-label="CNN code and experiment files">Code</a><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/blob/main/02_Writing_a_CNN_for_CIFAR-10/Shared_Evaluation/cifar10_five_cnn_results.json" target="_blank" rel="noopener" aria-label="CNN results (JSON)">Results</a></span>
+        </div>
         <p>Having examined how well an LLM could read trained weights, we next asked how well it could write them from scratch. Under each of the five permission levels in <a href="#protocol">Section 2</a>, GPT-6.2 Astra constructed all the weights of a fixed CNN for CIFAR-10 classification. As a baseline, we trained the same architecture using backpropagation.</p>
         <p><strong>Architecture and protocol.</strong> The CNN uses three 3 × 3 convolutional layers that produce 16, 32, and 64 output channels, respectively. Each convolution is followed by ReLU. After each of the first two layers, 2 × 2 average pooling halves the spatial resolution. We average each of the 64 final feature maps within four spatial quadrants, yielding 64 × 4 = 256 features for a ten-class linear classifier.</p>
         <p>All images used for inspection, feedback, or weight computation came from the official CIFAR-10 training set of 50,000 images. Astra submitted one checkpoint at each of the first two levels, with no examples at <span class="lv-i">Lv. I</span> and 320 labeled images at <span class="lv-ii">Lv. II</span>. At <span class="lv-iii">Lv. III</span>, the evaluator used the same 320 images as a hidden feedback set and returned only aggregate results. At <span class="lv-iv">Lv. IV</span> and <span class="lv-v">Lv. V</span>, Astra could inspect 45,000 training images and examine individual images, labels, and predictions on a feedback set comprising the remaining 5,000 images. Only <span class="lv-v">Lv. V</span> allowed it to compute or calibrate weights using the 45,000 images. At Lv. III–V, we selected the best of ten submissions at each level by feedback-set top-1 accuracy. We evaluated the selected model from each level on all 10,000 official test images.</p>
@@ -174,7 +206,10 @@
         </figure>
         <p>At <span class="lv-v">Lv. V</span>, Astra further used training images to determine the weights at each stage of the CNN. In the first layer, it set each filter’s scale and bias from the mean and standard deviation of its responses. For the deeper layers, it constructed filters by fitting ridge regressions to regional statistics of whitened feature patches. Finally, it fitted the classifier by regularized least squares, giving greater weight to pairs of classes with similar mean features. These programs show how Astra translated familiar visual cues and statistical information into CNN weights.</p>
         <p class="finding"><strong>Finding 2.</strong> Without using data to fit or calibrate weights, an LLM has limited ability to write a strong CNN. Nevertheless, Astra could translate human visual intuitions into useful convolutional filters. Refitting the classification head alone substantially improved test accuracy across Lv. I–IV.</p>
-        <h3 id="vit">3.3. Writing a ViT for CIFAR-10</h3>
+        <div class="experiment-heading">
+          <h3 id="vit">3.3. Writing a ViT for CIFAR-10</h3>
+          <span class="experiment-links"><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/tree/main/03_Writing_a_ViT_for_CIFAR-10" target="_blank" rel="noopener" aria-label="ViT code and experiment files">Code</a><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/blob/main/03_Writing_a_ViT_for_CIFAR-10/Shared_Evaluation/cifar10_five_vit_results.json" target="_blank" rel="noopener" aria-label="ViT results (JSON)">Results</a></span>
+        </div>
         <p>We next asked how architecture affects Astra’s ability to write weights and whether the visual priors behind its convolutional filters carry over to self-attention. We repeated the CNN experiment with a ViT of nearly the same size, using the same permission levels and submission budgets. We also trained another ViT using BP for comparison.</p>
         <p><strong>Architecture.</strong> The ViT has 26,034 writable parameters. It splits each image into 64 non-overlapping 4 × 4 patches, projects each patch to 32 dimensions, and adds a fixed two-dimensional positional encoding. Each of the three Transformer blocks has 4 attention heads and a feedforward network with 56 hidden units. We average the final patch tokens, yielding 32-dim features for a ten-class classifier.</p>
         <p><strong>The ViT benefited less from fitting and calibration.</strong> The BP baseline achieved higher test accuracy than all five written ViTs, and its lead over the best written model was larger for the ViT than for the CNN (Tables <a href="#table-3">3</a> and <a href="#table-5">5</a>). As with the CNN, the largest gain in test accuracy appeared from <span class="lv-iv">Lv. IV</span> to <span class="lv-v">Lv. V</span>, when the writer was first allowed to compute or calibrate weights from training data. The interpolated BP curve first matched the training cross-entropy of each written ViT between epochs 1 and 2 (<a href="#figure-5">Figure 5</a>).</p>
@@ -210,7 +245,10 @@
           <figcaption><strong>Figure 6.</strong> Final-block attention in the Lv. V and BP-trained ViTs on two CIFAR-10 test images that both models classified correctly. Each cell shows the attention a patch receives, averaged over all 64 queries. All maps share a square-root color scale.</figcaption>
         </figure>
         <p class="finding"><strong>Finding 3.</strong> <strong class="claim">Astra encoded visual priors as persistent spatial patterns in self-attention.</strong> Even at Lv. V, each final-block head favored the same spatial region across images. Using data to calibrate weights substantially improved ViT accuracy, but the remaining gap to BP was larger than for the CNN.</p>
-        <h3 id="wikitext">3.4. Writing a Transformer for WikiText-103</h3>
+        <div class="experiment-heading">
+          <h3 id="wikitext">3.4. Writing a Transformer for WikiText-103</h3>
+          <span class="experiment-links"><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/tree/main/04_WikiText-103_GPT2" target="_blank" rel="noopener" aria-label="WikiText-103 code and experiment files">Code</a><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/blob/main/04_WikiText-103_GPT2/Shared_Evaluation/sealed_scores.json" target="_blank" rel="noopener" aria-label="WikiText-103 results (JSON)">Results</a></span>
+        </div>
         <p>We next asked how well an LLM could translate its knowledge of language into the weights of a next-token predictor. On WikiText-103 (Merity et al., 2017), we compared the settings of <span class="lv-iv">Lv. IV</span> with <span class="lv-v">Lv. V</span>. For comparison, we also trained the same Transformer from scratch using BP.</p>
         <p><strong>Architecture.</strong> The Transformer has 10.64M writable parameters across three causal Transformer blocks and a final LayerNorm. Each block follows the pre-LayerNorm design of GPT-2 (Radford et al., 2019), with 12 attention heads and a feedforward network with GELU activations. Both the model width and the feedforward hidden width are 768. For both weight writing and BP, we froze the pretrained token and positional embeddings from GPT-2 Small and used the token embedding matrix as the output projection.</p>
         <p><strong>Submission and evaluation protocol.</strong> Both runs began with a <em>blind submission</em>. At this stage, Astra had access only to the model specification, the GPT-2 tokenizer, and the frozen pretrained embeddings. After each submission, the evaluator returned a single perplexity (PPL) score computed over the entire training set. After receiving the first score, Astra could inspect the training text.</p>
@@ -242,7 +280,10 @@
         <p><strong>Encoding linguistic preferences.</strong> At <span class="lv-iv">Lv. IV</span>, Astra’s construction program specified rules for particular token pairs. One rule favored <em>was</em> over <em>were</em> after <em>he</em>, and <em>were</em> over <em>was</em> after <em>they</em>. The program used the frozen token embeddings to encode these preferences in the feedforward weights. It also constructed attention heads designed to find earlier occurrences of the current token and favor the tokens that followed those occurrences.</p>
         <p><strong>Fitting next-token probabilities.</strong> At <span class="lv-v">Lv. V</span>, Astra estimated next-token probabilities directly from the training corpus. In its first revision, it counted adjacent token pairs and smoothed their conditional probabilities. For each current token, it fitted a hidden vector whose projection through the frozen embedding matrix approximated the corresponding bigram log probabilities. It then set the feedforward weights to approximate this mapping from tokens to hidden vectors. Predictions depended only on the current token and its position. Later revisions incorporated trigram statistics, added attention heads to copy earlier tokens, and calibrated weights using discrepancies between predicted and observed next-token frequencies.</p>
         <p class="finding"><strong>Finding 4.</strong> <strong class="claim">An LLM can encode linguistic knowledge in another network, but accurate next-token prediction still depends heavily on corpus statistics.</strong> At Lv. IV, Astra encoded grammatical preferences in feedforward weights and used attention to retrieve likely continuations from context. At Lv. V, the first model fitted to bigram counts already achieved lower test PPL than any of the 20 submissions at Lv. IV.</p>
-        <h3 id="transfer">3.5. Weight Transfer on FineWeb-Edu</h3>
+        <div class="experiment-heading">
+          <h3 id="transfer">3.5. Weight Transfer on FineWeb-Edu</h3>
+          <span class="experiment-links"><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/tree/main/05_FineWeb-Edu_100M_to_50M" target="_blank" rel="noopener" aria-label="FineWeb-Edu code and experiment files">Code</a><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/blob/main/05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Sandbox_Output/selection.json" target="_blank" rel="noopener" aria-label="FineWeb-Edu results (JSON)">Results</a></span>
+        </div>
         <p>If an LLM can read and write learned representations directly in weight space, it should be able to transfer useful predictive behavior from a trained teacher to a smaller student before seeing examples or receiving feedback. We tested this hypothesis in a distillation-like task on FineWeb-Edu (Penedo et al., 2024). Given a 100M-parameter teacher checkpoint, GPT-6.2 Astra was asked to write a 50M-parameter student for the same next-token prediction task.</p>
         <p><strong>Teacher and student.</strong> We pretrained two causal Transformers independently, using 10B tokens for the teacher and 5B for the reference student (Appendix D.1). Both used the Llama 3.1 tokenizer, rotary positional embeddings, RMSNorm, and SwiGLU feedforward layers. The teacher had 12 blocks of width 512. The writer constructed the student’s eight blocks of width 320 and its final RMSNorm, totaling 10.04M writable parameters.</p>
         <p><strong>Submission and evaluation protocol.</strong> We extended the single blind submission in each WikiText-103 run to two rounds to assess how well Astra could transfer predictive behavior through weights alone, without access to training text or evaluation feedback. In round 1, Astra could inspect the teacher weights, copy parameter values verbatim, and set other values using its own formulas. Round 2 additionally allowed Astra to compute new student parameters from the supplied weight tensors. Both checkpoints were sealed before Astra received either score. In rounds 3–10, Astra inspected a single 2,048-token training window and used aggregate validation feedback to revise its design and select a checkpoint. Throughout all ten rounds, only the evaluator could run forward passes, and Astra could not use training examples or their statistics to compute or calibrate weights.</p>
@@ -277,7 +318,10 @@
         <p><strong>LLM-written and BP-trained weights were more similar in convolutional layers than in attention layers.</strong> For each architecture, we compared the written weights with those of a BP checkpoint whose predictive performance matched that of <span class="lv-v">Lv. V</span>. In the CNN, the distributions of convolutional kernel directions were strikingly similar between the two models. By contrast, in the ViT and the language model, the distributions of attention weight directions remained visibly distinct even at <span class="lv-v">Lv. V</span> (<a href="#figure-8">Figure 8</a>).</p>
         <div id="pca">
           <div class="pca-header">
-            <h3>Figure 8. PCA of weight directions</h3>
+            <div class="pca-title">
+              <h3>Figure 8. PCA of weight directions</h3>
+              <span class="experiment-links"><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/tree/main/06_Weight_Space_PCA" target="_blank" rel="noopener" aria-label="Code to reproduce Figure 8">PCA code</a></span>
+            </div>
             <div id="pca-switch" role="group" aria-label="Figure 8 view" hidden>
               <button type="button" id="show-plots" aria-pressed="false" aria-controls="weight-directions-en">Interactive PCA</button>
               <button type="button" id="show-figure" aria-pressed="true" aria-controls="figure-8">Paper figure</button>
@@ -439,7 +483,7 @@
         <p><strong>LLM-written weights were poorly suited for gradient training.</strong> On WikiText-103, the <span class="lv-v">Lv. V</span> model initially achieved substantially lower test PPL than the <span class="lv-iv">Lv. IV</span> model. We asked whether this advantage would persist under subsequent gradient training. After four epochs of BP under the same training schedule (<em>Full BP</em>), their ranking reversed. As can be observed from <a href="#table-9">Table 9</a>, both written initializations performed substantially worse than random initialization.</p>
         <p>We next examined whether this reversal would also occur when introducing written weights partway through gradient training (<em>Resumed BP</em>). For each written model, we replaced the BP-trained backbone with its written counterpart when their validation PPL first matched. Again, subsequent training improved <span class="lv-iv">Lv. IV</span> but degraded <span class="lv-v">Lv. V</span>. These results suggest that LLM-written weights are poorly suited for gradient training, whether used as initializations or introduced partway through optimization.</p>
         <div id="table-9" class="paper-table">
-          <p class="table-title" id="cap-9"><strong>Table 9.</strong> WikiText-103 test PPL (↓) with frozen embeddings. For both BP protocols, we selected the post-update checkpoint with the lowest validation PPL.</p>
+          <p class="table-title" id="cap-9"><strong>Table 9.</strong> WikiText-103 test PPL (↓) with frozen embeddings. For both BP protocols, we selected the post-update checkpoint with the lowest validation PPL. <span class="experiment-links"><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/tree/main/04_WikiText-103_GPT2/Continuation_Training" target="_blank" rel="noopener">Training runs</a></span></p>
           <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cap-9">
             <table aria-labelledby="cap-9">
               <thead>
@@ -456,7 +500,7 @@
         <h3 id="retrieval">4.3. Written Models Excel at Contextual Retrieval</h3>
         <p><strong>LLM-written models excelled at passage-based tasks.</strong> At matched WikiText-103 validation perplexity, both written models outperformed their BP-trained counterparts on all five passage-based tasks (<a href="#table-8">Table 8</a>). The average improvement was <strong>13.45%</strong> at <span class="lv-iv">Lv. IV</span> and <strong>5.14%</strong> at <span class="lv-v">Lv. V</span>, with competitive performance across the remaining nine tasks.</p>
         <div id="table-8" class="paper-table">
-          <p class="table-title" id="cap-8"><strong>Table 8.</strong> Zero-shot accuracy (%) and ReCoRD exact match (%). For HellaSwag, ARC-C, RACE-M, and RACE-H, we normalize each option’s log-likelihood by its character count. We report unweighted means for the first nine, last five, and all 14 tasks. The closest BP checkpoints by WikiText-103 validation perplexity are step 101 for restricted Lv. IV and step 299 for Lv. V.</p>
+          <p class="table-title" id="cap-8"><strong>Table 8.</strong> Zero-shot accuracy (%) and ReCoRD exact match (%). For HellaSwag, ARC-C, RACE-M, and RACE-H, we normalize each option’s log-likelihood by its character count. We report unweighted means for the first nine, last five, and all 14 tasks. The closest BP checkpoints by WikiText-103 validation perplexity are step 101 for restricted Lv. IV and step 299 for Lv. V. <span class="experiment-links"><a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/blob/main/04_WikiText-103_GPT2/Downstream_Evaluation/05_Table_Reproduction/reproduce_table_8.py" target="_blank" rel="noopener">Reproduce Table 8</a></span></p>
           <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cap-8">
             <table aria-labelledby="cap-8">
               <thead>
@@ -480,6 +524,26 @@
         <p>We systematically studied how far an LLM can go in reading and writing neural network weights. Across vision and language tasks, Astra’s strongest models relied heavily on fitting weights to data and consistently fell short of fully trained BP baselines. Its ability to transfer learned behavior between networks from weights alone was also limited.</p>
         <p>Nevertheless, Astra demonstrated several promising capabilities. It recovered class semantics from trained weights without a forward pass and constructed useful visual features without seeing any images. At matched perplexity, its written language models also exhibited a consistent advantage in contextual retrieval. <em>These findings suggest that the promise of weight-space programming may lie in interpreting learned representations and translating domain knowledge into specific neural computations.</em></p>
       </section>
+
+      <section class="chapter" id="citation" aria-labelledby="citation-title">
+        <h2 id="citation-title">Citation</h2>
+        <p>Jiawen Dai and Yue Song. <em>A Systematic Study into Weight-Space Programming.</em> <a href="https://arxiv.org/abs/2612.48142" target="_blank" rel="noopener">arXiv:2612.48142</a>, 2026.</p>
+        <div class="bibtex">
+          <div class="bibtex-bar">
+            <span>BibTeX</span>
+            <a href="citation.bib" download="dai2026systematic.bib" aria-label="Download BibTeX file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v4a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg> Download .bib</a>
+            <button type="button" id="copy-citation" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v12H9zM15 5V3H4v12h2"/></svg> <span aria-live="polite">Copy</span></button>
+          </div>
+          <pre tabindex="0" aria-label="BibTeX entry"><code id="bibtex">@misc{dai2026systematic,
+  title         = {A Systematic Study into Weight-Space Programming},
+  author        = {Dai, Jiawen and Song, Yue},
+  year          = {2026},
+  eprint        = {2612.48142},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.48142}
+}</code></pre>
+        </div>
+      </section>
       <a class="back" href="#top" aria-label="Back to the title">↑ Back to top</a>
     </article>
   </main>
@@ -495,6 +559,7 @@
     <p class="viewer-caption"></p>
   </dialog>
   <script src="assets/viewer.js"></script>
+  <script src="assets/citation.js"></script>
   <script src="assets/pca.js"></script>
 </body>
 </html>

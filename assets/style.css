@@ -47,14 +47,29 @@ h1 { font-size: clamp(1.92rem, 3.45vw, 2.25rem); font-weight: 500; line-height: 
 .affiliation { margin-top: .38rem; font-size: 1.05rem; }
 sup { line-height: 0; font-size: .71em; }
 .correspondence { color: var(--secondary); font-size: .9rem; margin-top: .12rem; }
-.resources { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1.15rem auto 1.9rem; }
+.resources { display: flex; justify-content: center; gap: .62rem; margin: 1.25rem auto 1.9rem; }
 .resources a {
-  display: inline-flex; align-items: center; gap: .51rem; padding: .52rem 1.12rem;
-  font-size: .885rem; letter-spacing: .065em; text-transform: uppercase; font-weight: 600;
-  line-height: 1.4; border: 1px solid #dbdcde; border-radius: .44rem;
-  text-decoration: none; background: #f6f7f8;
+  display: inline-flex; align-items: center; justify-content: center; gap: .47rem;
+  padding: .58rem .95rem; font-size: .91rem; font-weight: 500; line-height: 1.4;
+  border: 1px solid #dbdfe4; border-radius: .48rem; text-decoration: none;
+  background: #f7f8fa; transition: background .15s, border-color .15s;
 }
-.resources a:hover { color: #141618; background: #eceef0; }
+.resources svg { flex: none; }
+.resources a:first-child { background: #244f79; color: white; border-color: #244f79; }
+.resources a:hover { color: #154e7c; background: #edf4fb; border-color: #a0bed6; }
+.resources a:first-child:hover { color: white; background: #173e63; border-color: #173e63; }
+@media (max-width: 54rem) {
+  .resources { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 34rem; }
+  .resources a { padding: .65rem .35rem; font-size: .86rem; }
+}
+@media (max-width: 35rem) {
+  .resources { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 22rem; gap: .48rem; }
+  .resources a { min-height: 2.75rem; padding: .5rem .22rem; font-size: .83rem; gap: .36rem; }
+}
+@media (max-width: 22rem) {
+  .resources a { font-size: .77rem; }
+  .resources svg { width: .9rem; }
+}
 .chapter, [id] { scroll-margin-top: 1.35rem; }
 .chapter { margin-top: 3.15rem; }
 .chapter > p, .chapter > h3, figure, .paper-table { max-width: var(--column); margin-inline: auto; }
@@ -71,6 +86,59 @@ h2 + h3 { margin-top: 1.25rem; }
   border-left: 3px solid #6683a3;
 }
 .finding > strong { color: #2c5073; }
+.release-note { font-size: .93rem; color: var(--secondary); }
+.experiment-heading, .pca-title {
+  display: flex; align-items: center; flex-wrap: wrap; column-gap: 1rem; row-gap: .2rem;
+}
+.experiment-heading { justify-content: space-between; max-width: var(--column); margin: 2.35rem auto .92rem; }
+.experiment-heading h3 { margin: 0; }
+.experiment-links {
+  display: inline-flex; align-items: center; gap: .8rem; font-size: .85rem;
+  font-weight: 500; line-height: 1.5; white-space: nowrap;
+}
+.experiment-links a {
+  display: inline-flex; align-items: center; gap: .28rem; color: #235784;
+  text-decoration: none; min-height: 1.8rem;
+}
+.experiment-links a::after {
+  content: ""; width: .67em; height: .67em; background: currentColor;
+  clip-path: polygon(15% 0,100% 0,100% 85%,84% 85%,84% 28%,12% 100%,0 88%,72% 16%,15% 16%);
+}
+.experiment-links a:hover { text-decoration: underline; }
+.table-title .experiment-links { margin-inline-start: .28rem; }
+.bibtex {
+  max-width: var(--column); margin: 1.2rem auto 0; border: 1px solid var(--rule);
+  border-radius: .6rem; overflow: hidden; background: #f7f9fb;
+}
+.bibtex-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; padding: .45rem 1.2rem;
+  font-size: .85rem; font-weight: 500; background: #eff3f7; border-bottom: 1px solid #dce2e9;
+}
+.bibtex-bar > span { margin-right: auto; }
+.bibtex-bar :is(a, button:not([hidden])) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.15rem;
+  gap: .35rem; color: #235784; text-decoration: none;
+}
+.bibtex-bar svg { width: 1.05rem; height: 1.05rem; }
+.bibtex-bar button { min-width: 5.25rem; border-radius: .36rem; background: white; border: 1px solid #d0dce8; }
+.bibtex-bar button:hover { background: #e4eef8; }
+.bibtex-bar a:hover { text-decoration: underline; }
+.bibtex pre {
+  margin: 0; padding: 1.15rem 1.25rem; color: #233d56; white-space: pre-wrap; overflow-wrap: anywhere;
+  font: .885rem/1.72 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+.bibtex code { font: inherit; }
+.bibtex pre:focus-visible { outline: 2px solid #4887c4; outline-offset: -3px; }
+@media (max-width: 44rem) {
+  .experiment-heading { margin-top: 1.9rem; margin-bottom: .72rem; }
+  .experiment-links a { min-height: 2rem; }
+  .bibtex-bar { padding: .4rem .65rem; gap: .5rem; font-size: .79rem; }
+  .bibtex pre { padding: .85rem; font-size: .79rem; white-space: pre-line; }
+}
+@media (max-width: 23rem) {
+  .bibtex-bar { font-size: .74rem; padding-inline: .5rem; gap: .3rem; }
+  .bibtex-bar button { min-width: 4.5rem; }
+}
 .back { display: block; width: fit-content; margin: 2.8rem auto 0; font-size: .91rem; color: var(--secondary); }
 figure { margin-block: 2rem; }
 figure button { display: block; width: 100%; margin: auto; cursor: zoom-in; }
@@ -139,8 +207,6 @@ tbody tr:hover { background: #eff4f9; }
   #table-8 :is(th,td) { padding-inline: .56rem; }
 }
 @media (max-width: 44rem) {
-  .resources { gap: .63rem; }
-  .resources a { padding: .58rem .78rem; font-size: .795rem; gap: .44rem; letter-spacing: .045em; }
   .paper-table { margin-block: 1.7rem; }
   .chapter { margin-top: 2.5rem; }
   .chapter > h3 { margin-top: 1.9rem; }
@@ -162,16 +228,13 @@ tbody tr:hover { background: #eff4f9; }
   #table-1 :is(th,td) { font-size: .775rem; }
   #table-6 td { white-space: normal; text-wrap: balance; }
 }
-@media (max-width: 23rem) {
-  .resources a { font-size: .75rem; padding: .53rem .54rem; }
-  .resources { gap: .35rem; }
-}
 @media print {
   .paper-table { break-inside: avoid; }
   #table-8 table { font-size: 6.8pt; }
   #table-8 :is(th,td) { padding: .2rem .06rem; }
   .table-scroll { overflow: visible; max-width: 100%; }
-  .resources, .back { display: none; }
+  .resources, .experiment-links, .release-note, .bibtex-bar, .back { display: none; }
+  #citation { break-inside: avoid; }
 }
 
 /* The article remains readable without scripts. */
@@ -208,8 +271,8 @@ dialog::backdrop { background: rgb(10 16 25 / .67); }
   .viewer-body img { max-height: none; }
 }
 @media (max-width: 31rem) {
-  h1 { font-size: clamp(1.46rem, 6.4vw, 1.9rem); }
-  h1 span { font-size: 1.08em; }
+  h1 { font-size: clamp(1.31rem, 5.85vw, 1.74rem); }
+  h1 span { font-size: 1.015em; }
 
   .viewer-bar { padding: .8rem .85rem .45rem; }
 }
